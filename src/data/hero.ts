@@ -1,12 +1,9 @@
 export const heroData = {
   phrases: [
     "Software Engineer",
-    "Full Stack Developer",
-    "Builder of Secure & Reliable Systems",
-    "Blockchain Enthusiast",
-    "Machine Learning Enthusiast",
-    "Fast Learner & Disciplined",
+    "Optimizing Low-Level ML Systems",
+    "Fast Learner & Impact-Oriented",
   ],
   description:
-    "I build secure, scalable infrastructure for AI systems, the engines that make ML reliable. I work across distributed systems, secure inference, and decentralized consensus, approaching hard problems with strong fundamentals and a bias for clean, maintainable engineering.",
+    "I believe the power of AI only matters if it reaches people quickly, reliably, and efficiently. Coming from a software engineering background, I'm now working on low-level ML systems, the infrastructure that turns trained models into fast, efficient execution. I'm exploring compilers, runtime systems, and GPU kernels."
 };
