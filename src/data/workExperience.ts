@@ -1,14 +1,5 @@
 export const workData = [
   {
-    company: "Kolosal.ai",
-    position: "Software Engineer",
-    date: "February 2026 - Present",
-    description:
-      "- Built a PDF-to-JSON document structuring pipeline for automated information extraction, alongside the full backend architecture for an SAT test-taking platform. Focused on reliable data processing, clean API design, and scalable backend patterns. - Built an automated document intelligence pipeline converting unstructured PDFs into structured JSON, enabling downstream processing at scale.\n- Designed and implemented the backend architecture for an SAT test-taking application, handling user sessions, test logic, and data persistence.\n- Delivered clean, maintainable systems with a focus on reliable data processing and robust API design.",
-    href: "https://www.kolosal.ai/",
-    type: "Full-Time",
-  },
-  {
     company: "ArachnoVa",
     position: "Full Stack Developer",
     date: "December 2023 - Present",
@@ -16,6 +7,15 @@ export const workData = [
       "ArachnoVa is a community-based business by DTETI FT UGM (Department of Electrical Engineering and Information Engineering, Faculty of Engineering, University of Gadjah Mada) students which offers web design and development services to the customers. Here, I'm tasked with developing and designing various web projects, utilizing expertise in both front-end and back-end technologies.",
     href: "https://www.arachnova.id/",
     type: "Freelance",
+  },
+  {
+    company: "Kolosal.ai",
+    position: "Software Engineer",
+    date: "February 2026 - June 2026",
+    description:
+      "- Built a PDF-to-JSON document structuring pipeline for automated information extraction, alongside the full backend architecture for an SAT test-taking platform. Focused on reliable data processing, clean API design, and scalable backend patterns. - Built an automated document intelligence pipeline converting unstructured PDFs into structured JSON, enabling downstream processing at scale.\n- Designed and implemented the backend architecture for an SAT test-taking application, handling user sessions, test logic, and data persistence.\n- Delivered clean, maintainable systems with a focus on reliable data processing and robust API design.",
+    href: "https://www.kolosal.ai/",
+    type: "Full-Time",
   },
   {
     company: "VhiWEB",
