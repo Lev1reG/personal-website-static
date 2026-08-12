@@ -1,6 +1,5 @@
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
@@ -20,7 +19,7 @@ const ThemeToggle = ({
   className = "",
 }: ThemeToggleProps) => {
   const [theme, setTheme] = useState<"theme-light" | "dark" | "system">(
-    "system"
+    "system",
   );
 
   useEffect(() => {
