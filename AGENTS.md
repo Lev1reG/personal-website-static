@@ -22,3 +22,17 @@
 - shadcn/ui is configured (`components.json`, new-york style, lucide). Add components with `pnpm dlx shadcn add`.
 - Animation is CSS-only: `src/styles/motion.css` (scroll-driven via `animation-timeline`, `prefers-reduced-motion` aware). No JS animation library.
 - Icons: `@phosphor-icons/react` — import from `/dist/ssr` for SSR contexts; lucide for shadcn pieces.
+
+## Agent skills
+
+### Issue tracker
+
+Issues are tracked as GitHub issues via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Five canonical labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `CONTEXT.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
