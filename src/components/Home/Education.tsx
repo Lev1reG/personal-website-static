@@ -1,53 +1,27 @@
 import { ArrowSquareOutIcon } from "@phosphor-icons/react/dist/ssr";
-import { motion } from "motion/react";
 
 const Education = ({ experiences }: { experiences: ExperienceProps[] }) => {
   return (
-    <motion.section
+    <section
       id="education"
       className="flex flex-col items-center justify-center space-y-5 lg:space-y-8 py-8 lg:py-12"
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      viewport={{ once: true, margin: "-100px" }}
     >
-      <h1 className="text-3xl lg:text-4xl xl:text-5xl font-bold text-center dark:text-neutral-100">
+      <h1 className="reveal text-3xl lg:text-4xl xl:text-5xl font-bold text-center dark:text-neutral-100">
         Education
       </h1>
-      <motion.div
-        className="w-full space-y-4"
-        variants={{
-          hidden: { opacity: 0 },
-          show: {
-            opacity: 1,
-            transition: {
-              staggerChildren: 0.2,
-            },
-          },
-        }}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-      >
+      <div className="w-full space-y-4">
         {experiences.map((exp, index) => (
-          <motion.div
-            key={index}
-            variants={{
-              hidden: { opacity: 0, y: 50 },
-              show: { opacity: 1, y: 0 },
-            }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-          >
+          <div key={index} className="reveal">
             <Experience
               university={exp.university}
               degree={exp.degree}
               date={exp.date}
               href={exp.href}
             />
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
-    </motion.section>
+      </div>
+    </section>
   );
 };
 

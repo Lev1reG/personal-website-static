@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
 
 const TypewriterCycle = ({
   phrases,
@@ -67,18 +66,7 @@ const TypewriterCycle = ({
   return (
     <span className="relative">
       <span className="">{displayedText}</span>
-      <motion.span
-        animate={{ opacity: [1, 0] }}
-        transition={{
-          duration: 0.8,
-          repeat: Infinity,
-          repeatType: "reverse",
-          ease: "easeInOut",
-        }}
-        className="ml-1"
-      >
-        |
-      </motion.span>
+      <span className="caret ml-1">|</span>
     </span>
   );
 };

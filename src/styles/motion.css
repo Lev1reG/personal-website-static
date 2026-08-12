@@ -1,0 +1,171 @@
+/* Motion layer: all animation effects, zero JavaScript.
+   Scroll-driven animations (animation-timeline) run in modern browsers
+   (Chrome 115+, Firefox 133+, Safari 26+). In browsers without support
+   the element simply stays visible — no JS fallback required. */
+
+/* Scroll-reveal: fade + slide up as the element enters the viewport */
+.reveal {
+  animation: reveal linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll-reveal from the left */
+.reveal-x {
+  animation: reveal-x linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+@keyframes reveal-x {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Scroll-reveal: pop in from nothing */
+.reveal-scale {
+  animation: reveal-scale linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Scroll-reveal: grow a vertical line downward */
+.reveal-line {
+  transform-origin: top;
+  animation: reveal-line linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 100%;
+}
+@keyframes reveal-line {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Typewriter caret blink */
+.caret {
+  animation: caret-blink 0.8s ease-in-out infinite;
+}
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Coffee button glow pulse */
+.glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 4px 15px oklch(75.09% 0.135 247.05 / 0.25);
+  }
+  50% {
+    box-shadow: 0 6px 20px oklch(75.09% 0.135 247.05 / 0.45);
+  }
+}
+
+/* Coffee button hover / tap feedback */
+.btn-coffee:hover {
+  transform: scale(1.05);
+}
+.btn-coffee:active {
+  transform: scale(0.95);
+}
+
+/* Hamburger button morphs into an X when open */
+.hamburger span {
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translateY(6px);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-6px);
+}
+
+/* Mobile menu open (fade-in only; there is no exit animation) */
+.mobile-menu {
+  animation: menu-in 0.3s ease;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Navbar scroll progress bar, tied to document scroll position */
+.scroll-progress {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: progress linear;
+  animation-timeline: scroll();
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Respect the visitor's reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-x,
+  .reveal-scale,
+  .reveal-line,
+  .caret,
+  .glow-pulse,
+  .scroll-progress,
+  .mobile-menu {
+    animation: none !important;
+  }
+  .btn-coffee:hover,
+  .btn-coffee:active {
+    transform: none;
+  }
+  .hamburger span {
+    transition: none !important;
+  }
+}

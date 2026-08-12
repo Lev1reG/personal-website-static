@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -13,16 +12,12 @@ interface ThemeToggleProps {
   iconSize?: number;
   align?: "start" | "center" | "end";
   className?: string;
-  animated?: boolean;
-  animationDelay?: number;
 }
 
 const ThemeToggle = ({
   iconSize = 24,
   align = "end",
   className = "",
-  animated = false,
-  animationDelay = 0,
 }: ThemeToggleProps) => {
   const [theme, setTheme] = useState<"theme-light" | "dark" | "system">(
     "system"
@@ -84,18 +79,6 @@ const ThemeToggle = ({
       </DropdownMenuContent>
     </DropdownMenu>
   );
-
-  if (animated) {
-    return (
-      <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: animationDelay }}
-      >
-        {content}
-      </motion.div>
-    );
-  }
 
   return content;
 };
