@@ -1,9 +1,11 @@
 export const heroData = {
   phrases: [
     "Software Engineer",
-    "Optimizing Low-Level ML Systems",
-    "Fast Learner & Impact-Oriented",
+    "Low-Level MLSys Optimization",
+    "High-Throughput Backend Architecture",
+    "Distributed Systems & Runtimes",
+    "Performance & Compute Efficiency",
   ],
   description:
-    "I believe the power of AI only matters if it reaches people quickly, reliably, and efficiently. Coming from a software engineering background, I'm now working on low-level ML systems, the infrastructure that turns trained models into fast, efficient execution. I'm exploring compilers, runtime systems, and GPU kernels.",
+    "Systems-minded Software Engineer focused on reliable backend architecture & low-level MLSys optimization, from high-throughput APIs to GPU runtimes.",
 };
