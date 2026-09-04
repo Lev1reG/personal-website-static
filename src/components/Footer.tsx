@@ -8,7 +8,7 @@ const Footer = () => {
           Deren Tanaphan
         </h1>
         <p className="text-sm lg:text-lg font-bold dark:text-neutral-100 text-neutral-900 text-center">
-          Software Engineer | Blockchain | Cybersecurity | Machine Learning
+          Software & Systems Engineer | Low-Level MLSys
         </p>
         <SocialMedia />
         <p className="text-xs text-neutral-500 text-center">

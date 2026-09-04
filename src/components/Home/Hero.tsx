@@ -25,13 +25,16 @@ const Hero = ({ phrases, description }: HeroProps) => {
           height={144}
           itemProp="image"
         />
-        <h1
-          className="text-3xl lg:text-4xl xl:text-5xl font-bold text-center xl:text-left dark:text-neutral-100 text-neutral-900"
+        <p
+          className="text-base lg:text-lg font-bold uppercase tracking-widest text-brand-500 mb-1"
           itemProp="name"
         >
-          <span className="text-brand-500">Hi, I'm Deren</span> - I Build Things
-          That <span className="text-brand-500">Work </span> and{" "}
-          <span className="text-brand-500">Last.</span>
+          Hi, I'm Deren
+        </p>
+        <h1 className="text-3xl lg:text-4xl xl:text-5xl font-bold text-center xl:text-left dark:text-neutral-100 text-neutral-900">
+          Making systems run <span className="text-brand-500">faster</span>,
+          scale <span className="text-brand-500">smoother</span>, and behave
+          under <span className="text-brand-500">heavy load</span>.
         </h1>
       </div>
       <div className="xl:max-w-xl flex flex-col items-center xl:items-start space-y-5">
