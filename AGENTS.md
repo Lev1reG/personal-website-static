@@ -1,12 +1,16 @@
 # AGENTS.md
 
+## Stack
+
+Astro **7** static site (React 19 islands + Tailwind v4, no SSR/API routes). Single page at `levireg.dev`, deployed on Netlify.
+
 ## Commands
 
 - Package manager is **pnpm** (repo was migrated from npm; README's `npm install` is stale). Use `pnpm-lock.yaml`, never `npm`.
 - `pnpm dev` — dev server on port 4321.
 - `pnpm check` — verification gate: typecheck (`astro check`) + format check. Run this before `build`.
-- `pnpm build` — production build to `dist/`. Script names live in `package.json`.
-- Deploy (manual, no CI): `pnpm build && pnpm exec wrangler deploy` — publishes `dist/` as Cloudflare static assets (worker `deren-tanaphan`). Bump `compatibility_date` in `wrangler.jsonc` to today's date when deploying.
+- `pnpm build` — production build to `dist/` (deployable static site). Script names live in `package.json`.
+- Deploy: Netlify (no in-repo CI or deploy config; no Cloudflare/Wrangler — removed).
 
 ## Architecture
 
