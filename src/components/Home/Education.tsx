@@ -1,6 +1,7 @@
 import { ArrowSquareOutIcon } from "@phosphor-icons/react/dist/ssr";
+import type { Education as EducationItem } from "@/lib/content";
 
-const Education = ({ experiences }: { experiences: ExperienceProps[] }) => {
+const Education = ({ experiences }: { experiences: EducationItem[] }) => {
   return (
     <section
       id="education"
@@ -10,13 +11,13 @@ const Education = ({ experiences }: { experiences: ExperienceProps[] }) => {
         Education
       </h1>
       <div className="w-full space-y-4">
-        {experiences.map((exp, index) => (
-          <div key={index} className="reveal">
+        {experiences.map((exp) => (
+          <div key={exp.id} className="reveal">
             <Experience
               university={exp.university}
               degree={exp.degree}
-              date={exp.date}
-              href={exp.href}
+              period={exp.period}
+              link={exp.link}
             />
           </div>
         ))}
@@ -28,11 +29,11 @@ const Education = ({ experiences }: { experiences: ExperienceProps[] }) => {
 interface ExperienceProps {
   university: string;
   degree: string;
-  date: string;
-  href?: string;
+  period: string;
+  link: string | null;
 }
 
-const Experience = ({ university, degree, date, href }: ExperienceProps) => {
+const Experience = ({ university, degree, period, link }: ExperienceProps) => {
   return (
     <article
       className="flex flex-col justify-center items-center lg:items-start space-y-2"
@@ -41,9 +42,9 @@ const Experience = ({ university, degree, date, href }: ExperienceProps) => {
     >
       <div className="w-full flex flex-col lg:flex-row lg:justify-between items-center space-y-2 lg:space-y-0">
         <h2 className="text-lg lg:text-2xl font-bold text-center text-neutral-900 dark:text-neutral-100">
-          {href ? (
+          {link ? (
             <a
-              href={href}
+              href={link}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-neutral-900 dark:text-neutral-100 hover:underline"
@@ -61,7 +62,7 @@ const Experience = ({ university, degree, date, href }: ExperienceProps) => {
           className="text-xs lg:text-sm font-medium dark:text-neutral-400 text-neutral-600 text-center"
           itemProp="dateCreated"
         >
-          {date}
+          {period}
         </time>
       </div>
       <p

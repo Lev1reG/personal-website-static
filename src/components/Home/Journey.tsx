@@ -1,5 +1,7 @@
+import type { Milestone } from "@/lib/content";
+
 interface JourneyProps {
-  journeyData: Journey[];
+  journeyData: Milestone[];
 }
 
 const Journey = ({ journeyData }: JourneyProps) => {
@@ -21,10 +23,10 @@ const Journey = ({ journeyData }: JourneyProps) => {
       <div className="w-full">
         {journeyData.map((journey, index) => (
           <MyJourney
-            key={index}
+            key={journey.id}
             title={journey.title}
             description={journey.description}
-            date={journey.date}
+            period={journey.period}
             isLast={index === journeyData.length - 1}
           />
         ))}
@@ -33,17 +35,11 @@ const Journey = ({ journeyData }: JourneyProps) => {
   );
 };
 
-interface Journey {
-  title: string;
-  description: string;
-  date: string;
-}
-
-interface MyJourneyProps extends Journey {
+interface MyJourneyProps extends Omit<Milestone, "id"> {
   isLast: boolean;
 }
 
-const MyJourney = ({ title, description, date, isLast }: MyJourneyProps) => {
+const MyJourney = ({ title, description, period, isLast }: MyJourneyProps) => {
   return (
     <article className="reveal-x flex flex-row space-x-2 lg:space-x-5">
       <div className="flex flex-col items-center">
@@ -56,7 +52,7 @@ const MyJourney = ({ title, description, date, isLast }: MyJourneyProps) => {
 
       <div className="reveal w-full flex flex-col space-y-2 pb-4 lg:pb-8">
         <time className="text-sm lg:text-lg font-medium text-brand-600 dark:text-brand-400">
-          {date}
+          {period}
         </time>
         <h2 className="text-lg lg:text-2xl font-bold text-neutral-900 dark:text-neutral-100">
           {title}

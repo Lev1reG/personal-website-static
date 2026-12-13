@@ -1,9 +1,10 @@
 import { Badge } from "@/components/ui/badge";
 import { ArrowSquareOutIcon } from "@phosphor-icons/react/dist/ssr";
 import ReactMarkdown from "react-markdown";
+import type { WorkExperience as WorkExperienceItem } from "@/lib/content";
 
 interface WorkExperienceProps {
-  experiences: ExperienceProps[];
+  experiences: WorkExperienceItem[];
 }
 
 const WorkExperience = ({ experiences }: WorkExperienceProps) => {
@@ -16,15 +17,15 @@ const WorkExperience = ({ experiences }: WorkExperienceProps) => {
         Work Experience
       </h1>
       <div className="w-full space-y-4">
-        {experiences.map((exp, index) => (
-          <div key={index} className="reveal">
+        {experiences.map((exp) => (
+          <div key={exp.id} className="reveal">
             <Experience
               company={exp.company}
               position={exp.position}
-              date={exp.date}
+              period={exp.period}
               description={exp.description}
-              href={exp.href}
-              type={exp.type}
+              link={exp.link}
+              employmentType={exp.employment_type}
             />
           </div>
         ))}
@@ -36,19 +37,19 @@ const WorkExperience = ({ experiences }: WorkExperienceProps) => {
 interface ExperienceProps {
   company: string;
   position: string;
-  date: string;
+  period: string;
   description: string;
-  href?: string;
-  type: string;
+  link: string | null;
+  employmentType: string;
 }
 
 const Experience = ({
   company,
   position,
-  date,
+  period,
   description,
-  href,
-  type,
+  link,
+  employmentType,
 }: ExperienceProps) => {
   return (
     <article
@@ -64,9 +65,9 @@ const Experience = ({
             itemScope
             itemType="https://schema.org/Organization"
           >
-            {href ? (
+            {link ? (
               <a
-                href={href}
+                href={link}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-neutral-900 dark:text-neutral-100 hover:underline"
@@ -81,14 +82,14 @@ const Experience = ({
             )}
           </h2>
           <Badge variant="default" itemProp="employmentType">
-            {type}
+            {employmentType}
           </Badge>
         </div>
         <time
           className="text-xs lg:text-sm font-medium text-center dark:text-neutral-300 text-neutral-700"
           itemProp="datePublished"
         >
-          {date}
+          {period}
         </time>
       </div>
       <h3

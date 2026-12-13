@@ -6,9 +6,10 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowSquareOutIcon } from "@phosphor-icons/react/dist/ssr";
+import type { Project } from "@/lib/content";
 
 interface ProjectsProps {
-  projects: ProjectCardProps[];
+  projects: Project[];
 }
 
 const Projects = ({ projects }: ProjectsProps) => {
@@ -27,12 +28,12 @@ const Projects = ({ projects }: ProjectsProps) => {
         </p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {projects.map((project, index) => (
-          <div key={index} className="reveal">
+        {projects.map((project) => (
+          <div key={project.id} className="reveal">
             <ProjectCard
               title={project.title}
               description={project.description}
-              href={project.href}
+              link={project.link}
               technologies={project.technologies}
             />
           </div>
@@ -45,14 +46,14 @@ const Projects = ({ projects }: ProjectsProps) => {
 interface ProjectCardProps {
   title: string;
   description: string;
-  href?: string;
+  link: string | null;
   technologies: string[];
 }
 
 const ProjectCard = ({
   title,
   description,
-  href,
+  link,
   technologies,
 }: ProjectCardProps) => {
   return (
@@ -64,9 +65,9 @@ const ProjectCard = ({
       <Card className="h-full">
         <CardHeader>
           <h2 className="text-lg lg:text-xl font-bold text-neutral-900 dark:text-neutral-100">
-            {href ? (
+            {link ? (
               <a
-                href={href}
+                href={link}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-neutral-900 dark:text-neutral-100 hover:underline"

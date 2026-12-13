@@ -15,7 +15,7 @@ Astro **7** static site (React 19 islands + Tailwind v4, no SSR/API routes). Sin
 ## Architecture
 
 - Single-page site. `src/pages/index.astro` composes sections. Only two React islands remain: `Navbar` (`client:load`, menu state + theme dropdown) and `Hero` (`client:visible`, typewriter). Projects/Education/Journey/WorkExperience are React components rendered to static HTML at build time — no hydration.
-- **All visible content lives in `src/data/*.ts`** (`hero.ts`, `workExperience.ts`, `education.ts`, `projects.ts`, `journey.ts`). Edit those files, not the components, to change site content. `workExperience` descriptions support markdown, rendered to HTML at build time by react-markdown.
+- **All visible content comes from `levireg-core`** (`GET /api/v1/content`), fetched once at build by `src/lib/content.ts` (`getContent()`). Edit it in `levireg-console`, then Publish to trigger a Netlify rebuild. API failure fails the build (no fallback). Override the API with `CONTENT_API_URL` (default `https://api.levireg.dev`). Empty collections hide their section. Work experience descriptions support markdown, rendered at build time by react-markdown.
 - `src/content/blog/` is leftover, untracked test posts — there is no `src/content.config.ts`, so it is not a content collection and renders nothing. Do not extend it.
 
 ## Conventions / gotchas

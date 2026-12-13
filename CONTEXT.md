@@ -43,3 +43,13 @@ _Avoid_: scroll-triggered animation
 **Reduced-motion preference**:
 The visitor's `prefers-reduced-motion` OS/browser setting; CSS animations must be disabled when it is set.
 _Avoid_: reduced motion accessibility, a11y motion
+
+# Content
+
+What the site shows is **Content**, owned by `levireg-core`. Its terms (Content, Hero, Work experience, Education, Project, Milestone, Journey, Publish, Unpublished changes) are defined in `levireg-core/GLOSSARY.md`; use them as written there.
+
+## Language
+
+**Content snapshot**:
+The Content read once at build time and frozen into the static markup. Visitors see this snapshot until the next Publish rebuilds the site.
+_Avoid_: cache, local data, hardcoded data

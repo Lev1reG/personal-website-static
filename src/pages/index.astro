@@ -5,21 +5,23 @@ import Education from "@/components/Home/Education";
 import Projects from "@/components/Home/Projects";
 import Journey from "@/components/Home/Journey";
 import Layout from "../layouts/Layout.astro";
-import { heroData } from "@/data/hero";
-import { workData } from "@/data/workExperience";
-import { educationData } from "@/data/education";
-import { projectData } from "@/data/projects";
-import { journeyData } from "@/data/journey";
+import { getContent } from "@/lib/content";
+
+const content = await getContent();
 ---
 
 <Layout>
   <Hero
     client:visible
-    phrases={heroData.phrases}
-    description={heroData.description}
+    phrases={content.hero.phrases}
+    description={content.hero.description}
   />
-  <WorkExperience experiences={workData} />
-  <Education experiences={educationData} />
-  <Projects projects={projectData} />
-  <Journey journeyData={journeyData} />
+  {
+    content.work_experiences.length > 0 && (
+      <WorkExperience experiences={content.work_experiences} />
+    )
+  }
+  {content.education.length > 0 && <Education experiences={content.education} />}
+  {content.projects.length > 0 && <Projects projects={content.projects} />}
+  {content.journey.length > 0 && <Journey journeyData={content.journey} />}
 </Layout>
